@@ -37,8 +37,8 @@ dnsrecon -d networkwalks.com
 - Domain status: delete, renew, transfer and update locks are all on
 - Registrant details are hidden behind a privacy service (Domains By Proxy)
 
-![whois](screenshots/1_whois.png)
-![whois registrant](screenshots/1b_whois_registrant.png)
+![whois](screenshots/1_whois.png.PNG)
+![whois registrant](screenshots/1b_whois_registrant.png.PNG)
 
 **Attacker's view:** The name servers show the hosting provider, and dates and contacts help with planning and social engineering.
 **Defender's view:** Registrar locks and privacy are already in place, which is good. Consider enabling DNSSEC.
@@ -56,7 +56,7 @@ dnsrecon -d networkwalks.com
 - Public email address exposed: `info@networkwalks.com`
 - Page title: Networkwalks Academy
 
-![whatweb](screenshots/2_whatweb.png)
+![whatweb](screenshots/2_whatweb.png.PNG)
 
 **Attacker's view:** Exact software versions can be matched against vulnerability databases. A leaked IP and email support further targeting.
 **Defender's view:** Keep the CMS and plugins patched, remove version strings and generator meta tags, and use a contact form instead of publishing a raw email address.
@@ -67,7 +67,7 @@ dnsrecon -d networkwalks.com
 
 **Findings:** Resolver 8.8.8.8, non-authoritative answer, resolved IP **192.232.216.135**.
 
-![nslookup](screenshots/3_nslookup.png)
+![nslookup](screenshots/3_nslookup.png.PNG)
 
 **Attacker's view:** The IP lets an attacker look at the hosting network and the wider infrastructure.
 **Defender's view:** A CDN or reverse proxy in front of the origin would avoid exposing the real IP directly.
@@ -84,7 +84,7 @@ dnsrecon -d networkwalks.com
 - `Referrer-Policy` and `Permissions-Policy` are present
 - HSTS, Content-Security-Policy and X-Frame-Options did not appear in the response headers
 
-![curl](screenshots/4_curl.png)
+![curl](screenshots/4_curl.png.PNG)
 
 **Attacker's view:** Headers fingerprint the stack and point to entry points without loading the page.
 **Defender's view:** Trim the server banner, restrict unneeded API endpoints, and add security headers such as HSTS and Content-Security-Policy.
@@ -95,7 +95,7 @@ dnsrecon -d networkwalks.com
 
 **Findings:** The site is behind **ModSecurity (SpiderLabs)**, detected with 2 requests.
 
-![wafw00f](screenshots/5_wafw00f.png)
+![wafw00f](screenshots/5_wafw00f.png.PNG)
 
 **Attacker's view:** A WAF means naive attempts will be blocked or logged, so an attacker must adapt.
 **Defender's view:** A WAF is a useful layer, but it does not replace patching. Keep its rules tuned and monitor its logs.
@@ -113,7 +113,7 @@ dnsrecon -d networkwalks.com
 - 8 cPanel autodiscover SRV records (the "8 Records Found" line counts these SRV records)
 - DNSSEC query returned no answer
 
-![dnsrecon](screenshots/6_dnsrecon.png)
+![dnsrecon](screenshots/6_dnsrecon.png.PNG)
 
 **Attacker's view:** The DNS map reveals mail and hosting setup, service endpoints and software versions that can be searched for known weaknesses.
 **Defender's view:** Hide DNS software versions, consider a hard-fail SPF (`-all`), remove unneeded records, and enable DNSSEC if supported.
